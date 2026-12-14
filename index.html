@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>>Dr. Abbas Ayad | حجز موعد</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header>
+            <div class="header-inner">
+                <div class="logo">
+                    <img src="logo.png" alt="DentalCare Logo الشعار">
+                    <div>
+                       <div>
+                             <strong>Dr. Abbas Ayad</strong>
+                             <small>الدكتور عباس إياد</small>
+                        </div>
+                        </small>
+                    </div>
+
+                </div>
+                <nav>
+                    <a href="#home">الرئيسية</a>
+                    <a href="#booking">حجز موعد</a>
+                    <a href="#appointments">ادارة المواعيد</a>
+                    <a href="#contact">العيادة</a>
+                </nav>
+                <span class="demo">نسخة تعليمية</span>
+            </div>
+        </header>
+        <main>
+            <section class="hero" id="home">
+
+
+                <div>
+
+                    <span class="eyebrow">
+                        رعاية اسنان • حجز الكتروني
+                    </span>
+
+                    <h1>ابدا بموعد</h1>
+                    <p>
+                        اختر الخدمة والوقت المناسب لك ,
+                        ونظم زيارتك للعيادة بسهولة
+                    </p>
+                    <a href="#booking" class="primary">احجز موعدك الان</a>
+
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <img src="logo.png" alt="">
+                </div>
+            </section>
+            <div class="layout">
+                <section class="panel" id="booking">
+                    <h2>احجز موعدك</h2>
+                    <p>يرجى ملء المعلومات التالية</p>
+                    <form id="bookingForm" onsubmit="return bookAppointment();">
+                        <div class="fields">
+                            <div>
+                                <label for="patient">اسم المريض الثلاثي</label>
+                                <input type="text" id="patient" placeholder="الاسم الكامل" required>
+                            </div>
+                            <div><label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone"
+                                placeholder="07XXXXXXXXX"
+                                pattern="07[0-9]{9}"
+                                dir="ltr" required>
+                        </div>
+                        <div class="wide">
+                            <label for="service">الخدمةالمطلوبة</label>
+                            <select id="service" required>
+                                <option value="">اختر الخدمة</option>
+                                <option>حشوات ضوئية بيضاء ومعدنية</option>
+                                <option>قلع الاسنان والجذور المتبقية</option>
+                                <option>تنظيف الاسنان</option>
+                                <option>تركيب طقم اسنان جزئي</option>
+                                <option>فحص واستشارة</option>
+                                
+                            </select>
+                        </div>
+                            <div>
+                                <label for="date">تاريخ الموعد</label>
+                                <input type="date" id="date" required>
+                            </div>
+                            <div>
+                                <label for="time">وقت الموعد</label>
+                                <select id="time" required>
+                                    <option value="">اختر الوقت</option>
+                                    <option value="16:00">4pm</option>
+                                    <option value="16:30">4:30pm</option>
+                                    <option value="17:00">5pm</option>
+                                    <option value="17:30">5:30pm</option>
+                                    <option value="18:00">6pm</option>
+                                    <option value="18:30">6:30pm</option>
+                                    <option value="19:00">7pm</option>
+                                    <option value="19:30">7:30pm</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="primary full">
+                            تاكيد طلب الحجز
+                        </button>
+                        <p id="message" role="status"></p>
+                    </form>
+                </section>
+                <aside class="panel" id="contact" style="background-color: rgb(255, 255, 255);">
+                    <h2>معلومات الدكتور</h2>
+                    <img src="logo.png" alt="شعار العيادة" class="doctor-icon">
+                    <h3>الدكتور عباس اياد الحسيني</h3>
+                    <p>General Dentist</p>
+                    <h3>العنوان</h3>
+                    <p>جامعة الزهراوي</p>
+                    <p>طريق كربلاء-نجف | عمود 1111</p>
+                    <h3>رقم الهاتف</h3>
+                    <p dir="ltr">07801286099</p>
+                    <h3>اوقات الدوام يتم تحديدها لاحقا</h3>
+                    
+                    <a href="https://www.google.com/maps/search/?api=1&query=جامعة+الزهراوي+كربلاء"
+                    target="_blank" rel="noopener noreferrer"
+                    class="secondary">موقع العيادة</a>
+                    <a href="tel:07801286099" class="secondary">اتصل بنا</a>
+                    <a href="https://wa.me/9647801286099" target="_blank"
+                    rel="noopener noreferrer" class="secondary">تواصل عبر واتساب</a>
+                </aside>
+            </div>
+            <section class="panel" id="appointments">
+                <h2>المواعيد المسجلة
+                    <span id="count">0</span>
+                </h2>
+                <!--Appointement statistics-->
+                <div class="stats">
+                    <div class="stat">
+                        <h3 id="totalCount">0</h3>
+                        <p>اجمالي المواعيد</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="confirmedCount">0</h3>
+                        <p>المواعيد المؤكدة</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="pendingCount">0</h3>
+                        <p>قيد الانتظار</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="cancelledCount">0</h3>
+                        <p>المواعيد الملغاة</p>
+                    </div>
+                </div>
+                <!-- ----- Appointment controls ,search, filter ,print- -->
+                <div class="tools">
+                    <input type="search"
+                    id="searchPatient"
+                    placeholder="البحث بالاسم او الهاتف"
+                    aria-label="البحث عن مريض"
+                    oninput="renderAppointments()">
+                    <select id="statusFilter"
+                    aria-label="فلترة المواعيد"
+                    onchange="renderAppointments()">
+                    <option value="all">جميع الحالات</option>
+                    <option value="مؤكد">
+                        المواعيد المؤكدة
+                    </option>
+                    <option value="قيد الانتظار">
+                        قيد الانتظار
+                    </option>
+                    <option value="ملغى">
+                        المواعيد الملغاة
+                    </option></select>
+                    <button type="button" class="primary"
+                    onclick="window.print()">
+                                                طباعة المواعيد</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>اسم المريض</th>
+                                <th>رقم الهاتف</th>
+                                <th>الخدمة</th>
+                                <th>التاريخ</th>
+                                <th>الوقت</th>
+                                <th>الحالة</th>
+                                <th>الاجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentList"> 
+                        </tbody>
+                    </table>
+                </div>
+                <p id="empty">لاتوجد مواعيد مسجلة بعد</p>
+            </section>
+        </main>
+        <footer>
+            <p>Dr. Abbas Ayad - Dental Care</p>
+            <p>Online Appointment System</p>
+            <p>Web Engineering I | Nineveh University</p>
+            <P>مشروع جامعي - تعليمي الطلاب المشاركين : خالد اياد حسن , فاروق فصيح , عبدالرحمن محمد</P>
+            <p>تحت اشراف : م.علي ممتاز</p>
+            <p><a href="https://bio.site/khaldaharki" style="color:#6d89af; font-size: medium; font-family:Verdana, Geneva, Tahoma, sans-serif ;">bio.site/khaldaharki</a> portfolio</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
